@@ -25,8 +25,17 @@ tags: [Backend, AI, 光聚客, 文本分类, datasets]
 
 `test03.py` 用 `BertForSequenceClassification` 加载 `bert-base-chinese`。但 `bert-base-chinese` 只做过**预训练**，从来没有学过分类：
 
-- 加载时，transformers 会警告 `classifier.weight` 和 `classifier.bias` 是新初始化的（newly initialized）；
+- 加载时，transformers 会警告「Some weights of BertForSequenceClassification were not initialized from the model checkpoint」，说明分类头是新初始化的；
 - 输出的 `LABEL_0` / `LABEL_1` 和它们的分数都来自随机权重，**没有任何含义**。
+
+实测同一句「你好，我是一款语言模型」，只换随机种子：
+
+| 随机种子 | 结果 |
+|---|---|
+| 0 | `LABEL_1`，0.736 |
+| 1 | `LABEL_0`，0.717 |
+
+结论相反，分数却都在 0.7 左右，看起来很「自信」。这就是随机分类头最危险的地方。
 
 要做分类，有两条路：拿它在自己的标注数据上**微调**，或者直接找一个已经微调好的分类模型。
 
