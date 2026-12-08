@@ -7,7 +7,7 @@ tags: [Backend, AI, 光聚客, HuggingFace, Inference API]
 
 # HuggingFace 是什么与三种调用方式
 
-> 总览 [[day03_00_总览|day03]] · 下一块 → [[day03_02_模型下载与本地加载|下载与加载]]
+> 总览 [day03](day03_00_总览.md) · 下一块 → [下载与加载](day03_02_模型下载与本地加载.md)
 
 **为什么需要**：从零训练一个语言模型，需要海量数据和算力。HuggingFace 把别人训练好的模型集中起来，下载一个就能直接用。
 
@@ -17,8 +17,8 @@ tags: [Backend, AI, 光聚客, HuggingFace, Inference API]
 |---|---|---|
 | Hub（网站） | 托管模型、数据集，可以按任务、框架、语言筛选 | 模型界的 GitHub |
 | `transformers` | 加载模型和分词器，运行推理 | 运行时 |
-| `tokenizers` | 分词（见 [[day03_03_分词与索引\|03]]） | — |
-| `datasets` | 加载数据集（见 [[day03_07_文本分类与datasets\|07]]） | — |
+| `tokenizers` | 分词（见 [03](day03_03_分词与索引.md)） | — |
+| `datasets` | 加载数据集（见 [07](day03_07_文本分类与datasets.md)） | — |
 
 安装：`pip install transformers datasets tokenizers`，前提是已经装好 PyTorch。
 

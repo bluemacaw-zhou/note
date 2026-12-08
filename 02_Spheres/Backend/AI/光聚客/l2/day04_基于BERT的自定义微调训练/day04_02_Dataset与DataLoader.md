@@ -7,13 +7,13 @@ tags: [Backend, AI, 光聚客, Dataset, DataLoader]
 
 # Dataset 与 DataLoader
 
-> 总览 [[day04_00_总览|day04]] · ← [[day04_01_AI项目开发流程与数据划分|流程与划分]] · 下一块 → [[day04_03_分词器的批量编码|批量编码]]
+> 总览 [day04](day04_00_总览.md) · ← [流程与划分](day04_01_AI项目开发流程与数据划分.md) · 下一块 → [批量编码](day04_03_分词器的批量编码.md)
 
 **为什么需要**：9600 条评论不能一次全部塞进模型。需要一个组件负责「取第 i 条」，另一个组件负责「凑成一批、打乱顺序、编码」。
 
 ## 两个类，各管一件事
 
-![[procreate/Dataset与DataLoader.png]]
+![Dataset与DataLoader](../../../../../../procreate/Dataset与DataLoader.png)
 
 **读图**：从左往右是一条数据管道。磁盘上的数据分三个抽屉；Dataset 每次只取出一条 `(文字, 标签)`；DataLoader 像漏斗一样，打乱后每 50 条凑成一批，9600 条共 192 批；`collate_fn` 这个齿轮调用分词器，把 50 条文字变成 `[50, L]` 的张量，再送进模型。图中右上角的几条评论只是示意。
 
