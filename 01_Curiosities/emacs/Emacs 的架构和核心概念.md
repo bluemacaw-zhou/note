@@ -234,3 +234,30 @@ Buffer 列表 (内存中):
 3. **模式系统**: Major Mode 定义行为,Minor Mode 增强功能
 4. **事件驱动**: Hook 机制实现松耦合的扩展
 5. **双层架构**: C 核心提供性能,Elisp 提供灵活性
+
+## Lisp 函数与交互命令（Doom）
+
+- `SPC ;`：对 Emacs Lisp 表达式求值，例如 `(projectile-load-known-projects)`。
+- `SPC :`（`M-x`）：按名称执行交互命令，输入名称时不加括号。
+- 普通函数可由 Lisp 调用；在 `defun` 中加入 `(interactive)` 声明后，也能通过命令入口或快捷键执行。它是交互声明，不是接口。
+
+```elisp
+;; 示例：加入 ~/.doom.d/config.el，加载定义后可用 SPC : 搜索执行
+(defun my/reload-projects ()
+  "重新读取磁盘上的项目列表。"
+  (interactive)
+  (projectile-load-known-projects)
+  (message "项目列表已刷新"))
+```
+
+**括号与交互声明解决不同问题：**
+
+| 写法或声明 | 含义 |
+|---|---|
+| `(my/reload-projects)` | 在 Lisp 中调用函数 |
+| `my/reload-projects` | 在 Lisp 中作为变量取值，不会调用函数；未定义变量则报错 |
+| `(interactive)` | 让函数成为可由用户交互调用的命令 |
+
+项目列表由磁盘文件加载到 Emacs 内存；外部修改文件后，可用 `SPC ;` 执行 `(projectile-load-known-projects)` 重新读取，再用 `SPC p p` 查看。此操作与刷新项目内的文件索引（`SPC p i`）不同。
+
+来源：2026-12-19 与 AI 讨论项目列表刷新、Lisp 求值和自定义命令。
